@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#102b24"><title>Pife Deluxe</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<section id="tela-lobby" class="tela ativa">
+ <header class="lobby-topo"><div class="perfil-box" onclick="abrirModalPerfil()" title="Editar perfil"><div class="avatar" id="lobby-avatar">😎</div><div><span class="nome-jogador" id="lobby-nome">Jogador</span><span class="nivel-jogador" id="lobby-nivel">Nível 1 • 0 Vitórias</span></div></div><div class="moedas-box">🪙 <strong id="saldo-moedas">1.500</strong></div></header>
+ <main class="lobby-centro"><div class="logo-area"><div class="naipes-decor">♠ ♥ ♦ ♣</div><h1>PIFE <span>DELUXE</span></h1><p>O clássico jogo de cartas no seu bolso</p></div>
+ <button class="btn-modo" onclick="iniciarContraPC()"><div class="modo-icone">🤖</div><div class="modo-info"><strong>Contra o Computador (IA)</strong><span>Partida grátis • Ganhe 250 moedas</span></div><span class="tag-breve">OFFLINE</span></button>
+ <button class="btn-modo" onclick="abrirSelecaoApostas()"><div class="modo-icone">🌍</div><div class="modo-info"><strong>Jogar Online (Desafios / Apostas)</strong><span>Mesas de 100 até 1.000.000 🪙</span></div><span class="tag-breve">ONLINE</span></button>
+ <button class="btn-modo" onclick="abrirSelecaoTorneios()"><div class="modo-icone">🏆</div><div class="modo-info"><strong>Torneios Deluxe</strong><span>3 etapas eliminatórias • Prêmios especiais</span></div><span class="tag-breve">COPA</span></button>
+ </main><footer class="lobby-rodape"><button class="btn-secundario" onclick="abrirRegras()">📖 Regras do Jogo</button><button class="btn-secundario" onclick="toggleSom()" id="btn-som">🔊 Som: Ligado</button></footer>
+</section>
+<section id="tela-jogo" class="tela"><header class="mesa-topo"><button class="btn-voltar" onclick="voltarLobby()">⬅ Lobby</button><div class="placar-pill"><span><b id="nome-placar-voce">VOCÊ</b> <strong id="placar-voce">0</strong></span><span class="x-sep">×</span><span><strong id="placar-cpu">0</strong> <b id="nome-placar-op">CPU</b></span></div><button class="btn-topo-icon" onclick="abrirRegras()">?</button></header>
+ <div class="mesa-feltro"><div class="area-cpu"><span class="label-mesa" id="label-oponente">🤖 COMPUTADOR</span><div id="mao-cpu" class="cartas-cpu"></div></div>
+ <div class="area-centro"><div class="pilha-box" id="pilha-monte" onclick="comprarMonte()"><span class="label-mesa">MONTE (<span id="qtd-monte">0</span>)</span><div id="monte-visual" class="carta verso monte-card"><span>COMPRAR</span></div></div><div class="pilha-box" id="pilha-lixo" onclick="comprarLixo()"><span class="label-mesa">LIXO (<span id="qtd-lixo">0</span>)</span><div id="lixo-visual" class="carta-vazia">Vazio</div></div></div>
+ <div id="barra-status" class="status-pill">Sua vez! Toque no MONTE ou no LIXO para comprar.</div><div class="area-jogador"><div id="mao-jogador" class="cartas-jogador"></div></div></div>
+ <footer class="mesa-controles"><button class="btn-acao azul" onclick="ordenarPorNaipe()">Ordenar Naipe</button><button class="btn-acao azul" onclick="ordenarPorValor()">Ordenar Valor</button><button class="btn-acao vermelho" id="btn-descartar" onclick="descartarSelecionada()" disabled>Descartar</button></footer>
+</section>
+<div id="modal-overlay" class="modal-overlay escondido"><div class="modal-box"><h2 id="modal-titulo">Título</h2><div id="modal-corpo" class="modal-corpo"></div><div id="modal-botoes" class="modal-botoes"><button class="btn-modal-ok" onclick="fecharModal()">Entendi</button></div></div></div>
+<script src="./mobile-config.js"></script><script src="./socket.io.min.js"></script><script src="game.js"></script></body></html>

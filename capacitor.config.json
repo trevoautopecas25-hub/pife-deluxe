@@ -1,0 +1,6 @@
+{
+  "appId": "br.com.pifedeluxe.app",
+  "appName": "Pife Deluxe",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
